@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+:root {
+  --ink-900: #0b1014;
+  --ink-800: #12181d;
+  --ink-700: #1c242b;
+  --slate-100: #f5f7f8;
+  --slate-200: #e5eaee;
+  --slate-400: #94a3ad;
+  --teal-400: #35d6a6;
+  --teal-500: #1eb98b;
+  --amber-400: #f6c768;
+  --rose-400: #f08aa0;
+  --shadow-soft: 0 24px 60px -40px rgba(7, 12, 18, 0.8);
+  --radius-xl: 28px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --background: #f4f7f6;
+  --foreground: var(--ink-900);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(53, 214, 166, 0.12), transparent 55%),
+    radial-gradient(circle at 15% 85%, rgba(240, 138, 160, 0.16), transparent 50%),
+    linear-gradient(135deg, #f4f7f6 0%, #eef2f2 40%, #f8f3ea 100%);
+  color: var(--foreground);
+  font-family: var(--font-sans), "Space Grotesk", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+::selection {
+  background: rgba(53, 214, 166, 0.25);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:not(:disabled),
+.cta-button:not(:disabled),
+.ghost-button:not(:disabled) {
+  cursor: pointer;
+}
+
+.app-shell {
+  background: rgba(12, 17, 22, 0.94);
+  color: #eef4f6;
+  box-shadow: none;
+  backdrop-filter: blur(26px);
+  width: 100%;
+  height: 100%;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 16px 40px -35px rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(18px);
+}
+
+.panel-dark {
+  background: linear-gradient(135deg, #10171d 0%, #1a232b 100%);
+  color: #e8f0f2;
+  border-radius: var(--radius-lg);
+}
+
+.pill {
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.soft-input {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 14px;
+  padding: 12px 14px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.soft-input:focus {
+  outline: none;
+  border-color: rgba(30, 185, 139, 0.7);
+  box-shadow: 0 0 0 3px rgba(30, 185, 139, 0.18);
+}
+
+.cta-button {
+  border-radius: 16px;
+  padding: 12px 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #071015;
+  background: linear-gradient(135deg, #35d6a6 0%, #f6c768 100%);
+  box-shadow: 0 18px 35px -30px rgba(16, 24, 40, 0.9);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 22px 40px -28px rgba(16, 24, 40, 0.9);
+}
+
+.ghost-button {
+  border-radius: 14px;
+  padding: 10px 16px;
+  border: 1px solid rgba(15, 23, 42, 0.2);
+  color: #0b1014;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.ghost-button:hover {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.35);
+}
+
+.fade-in {
+  animation: fadeInUp 0.8s ease both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Limpieza de iconos nativos del navegador --- */
+
+/* Ocultar el ojo nativo y el botón de borrar de Microsoft Edge */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+/* Ocultar iconos de autocompletado y contraseñas guardadas en Chrome/Safari */
+input::-webkit-contacts-auto-fill-button,
+input::-webkit-credentials-auto-fill-button {
+  visibility: hidden;
+  display: none !important;
+  pointer-events: none;
+}
+
+/* Evitar que se encimen iconos en campos de password */
+input[type="password"] {
+  -webkit-appearance: none;
+  appearance: none;
+}

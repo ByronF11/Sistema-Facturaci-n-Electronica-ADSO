@@ -1,0 +1,1 @@
+export { default } from "../../cierre-mensual/page";

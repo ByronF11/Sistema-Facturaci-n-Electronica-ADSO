@@ -1,0 +1,50 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "migrate": "node src/database/migrations/runner.js",
+    "migrate:verify": "node src/database/migrations/verify.js",
+    "seed": "node src/scripts/seed-runner.js",
+    "seed:dev": "set NODE_ENV=development&& node src/scripts/seed-runner.js",
+    "seed:prod": "set NODE_ENV=production&& node src/scripts/seed-runner.js",
+    "rollback": "node src/scripts/rollback.js",
+    "test": "jest --verbose",
+    "test:unit": "jest --testPathPatterns=tests/unit --verbose",
+    "test:integration": "jest --testPathPatterns=tests/integration --verbose",
+    "test:integration:run": "set RUN_INTEGRATION_TESTS=true&& jest --testPathPatterns=tests/integration --runInBand --verbose",
+    "test:coverage": "jest --coverage --verbose",
+    "test:legacy": "node src/tests/test_all_endpoints.js",
+    "verify": "node -e \"require('./src/app'); console.log('app_load_ok')\" && npm run migrate:verify && npm run test:unit -- --runInBand",
+    "reset:superusuario": "node src/scripts/reset-superadmin-password.js",
+    "reset:db": "node src/scripts/reset-db.js",
+    "reset:baseline": "node src/scripts/reset-baseline.js",
+    "reset:modulos": "node src/scripts/reset-modulos.js",
+    "verify:endpoints": "node src/scripts/verify-endpoints.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "express-validator": "^7.3.1",
+    "helmet": "^8.1.0",
+    "joi": "^18.0.2",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.10.1",
+    "mysql2": "^3.18.2"
+  },
+  "devDependencies": {
+    "jest": "^30.2.0",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.2.2"
+  }
+}
